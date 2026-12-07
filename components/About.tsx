@@ -11,8 +11,8 @@ export function About() {
           position: "absolute",
           left: "-14%",
           top: "-22%",
-          width: "min(840px,86vw)",
-          height: "min(840px,86vw)",
+          width: "min(52.5rem, calc(86 * var(--vw)))",
+          height: "min(52.5rem, calc(86 * var(--vw)))",
           animation: "none",
         }}
       >

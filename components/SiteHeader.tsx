@@ -37,7 +37,7 @@ export function SiteHeader() {
           <a className="icon-link" href={links.github.href} aria-label="GitHub 프로필">
             <GitHubIcon size={18} />
           </a>
-          <span className="mag" data-magnetic="" style={{ marginLeft: 8 }}>
+          <span className="mag" data-magnetic="" style={{ marginLeft: "0.5rem" }}>
             <a className="btn btn--sm btn--solid" href="#contact">
               프로젝트 문의
             </a>

@@ -150,7 +150,7 @@ export function Hero() {
                       viewBox="0 0 20 20"
                       fill="none"
                       aria-hidden="true"
-                      style={{ display: "block", flex: "none" }}
+                      style={{ display: "block", flex: "none", width: "1.25rem", height: "1.25rem" }}
                     >
                       <path
                         d="M11.5 2L4 11h4.5L8 18l7.5-9H11l0.5-7z"
