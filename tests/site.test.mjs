@@ -6,6 +6,7 @@ import { site, nav, chapters, hero, about, works, getWork } from "../lib/content
 import { chapterAt } from "../lib/chapter-at.ts";
 import { DECK_QUERY } from "../lib/deck-query.ts";
 import { deckKeyAction } from "../lib/deck-keys.ts";
+import { hashToRemember } from "../lib/remember-chapter.ts";
 
 const walk = (dir, ext) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(dir, e.name), ext) : e.name.endsWith(ext) ? [join(dir, e.name)] : []);
@@ -111,4 +112,17 @@ test("상세 내용 모양", () => {
   assert.deepEqual(works.map((w) => w.detail.devlog.posts.length), [4, 2]);
   assert.deepEqual(works.map((w) => w.detail.sibling.label), ["Next project", "Previous project"]);
   for (const w of works) for (const p of w.detail.devlog.posts) assert.match(p.href, /^https:\/\/dev\.minahdev\.cloud\//);
+});
+
+test("메인을 떠날 때 지금 장을 주소에 남긴다(뒤로 가기로 그 장에 돌아오게)", () => {
+  const here = "https://minahdev.cloud/";
+  assert.equal(hashToRemember("works", "https://minahdev.cloud/works/pace", here), "#works");
+  assert.equal(hashToRemember("arda", "https://minahdev.cloud/works/arda", "https://minahdev.cloud/#works"), "#arda");
+  // 같은 페이지 안의 장 링크는 브라우저가 해시를 바꾸므로 건드리지 않는다
+  assert.equal(hashToRemember("about", "https://minahdev.cloud/#contact", here), null);
+  // 바깥 사이트
+  assert.equal(hashToRemember("works", "https://github.com/minahdev", here), null);
+  // 이미 같은 해시
+  assert.equal(hashToRemember("works", "https://minahdev.cloud/works/pace", "https://minahdev.cloud/#works"), null);
+  assert.equal(hashToRemember(null, "https://minahdev.cloud/works/pace", here), null);
 });

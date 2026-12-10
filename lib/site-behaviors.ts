@@ -12,6 +12,7 @@
 import { chapterAt } from "./chapter-at";
 import { DECK_QUERY } from "./deck-query";
 import { deckKeyAction } from "./deck-keys";
+import { hashToRemember } from "./remember-chapter";
 
 type Cleanup = () => void;
 
@@ -104,6 +105,13 @@ export function mountSiteBehaviors(): Cleanup {
     return id ? chapters.find((c) => c.id === id) : undefined;
   }
 
+  function chapterRects() {
+    return chapters.map((c) => {
+      const r = c.getBoundingClientRect();
+      return { id: c.id, top: r.top, bottom: r.bottom };
+    });
+  }
+
   let ticking = false;
   function track() {
     ticking = false;
@@ -113,10 +121,7 @@ export function mountSiteBehaviors(): Cleanup {
       setNav("home");
       return;
     }
-    const rects = chapters.map((c) => {
-      const r = c.getBoundingClientRect();
-      return { id: c.id, top: r.top, bottom: r.bottom };
-    });
+    const rects = chapterRects();
     const headerMid = header ? header.getBoundingClientRect().height / 2 : 0;
     setTone(chapterById(chapterAt(rects, headerMid))?.dataset.tone === "dark" ? "dark" : "light");
     setNav(chapterById(chapterAt(rects, window.innerHeight / 2))?.dataset.nav ?? "home");
@@ -227,6 +232,22 @@ export function mountSiteBehaviors(): Cleanup {
     else if (action === "prev") deck!.scrollBy({ top: -page });
     else deck!.scrollTo({ top: action === "first" ? 0 : deck!.scrollHeight });
   });
+
+  // 다른 페이지로 떠나는 링크(프로젝트 자세히 보기 등)를 누르면 지금 장을 주소에 남긴다 — "뒤로"로 그 장에 돌아오게.
+  // 캡처 단계라 next/link 가 이동을 시작하기 전에 지금 항목의 주소가 바뀐다.
+  listen(
+    doc,
+    "click",
+    (ev) => {
+      const e = ev as MouseEvent;
+      if (!deckOn || e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== "_self")) return;
+      const hash = hashToRemember(chapterAt(chapterRects(), window.innerHeight / 2), a.href, window.location.href);
+      if (hash) window.history.replaceState(null, "", hash);
+    },
+    { capture: true },
+  );
 
   listen(window, "load", remeasure);
   // 한글 서체는 미리 받지 않아서 늦게 온다 — 오면 높이가 바뀌니 다시 잰다
