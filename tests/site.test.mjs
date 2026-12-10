@@ -161,3 +161,17 @@ test("등장 효과: 스크립트가 붙지 못해도 4초 뒤에는 그냥 보�
   assert.ok(css.includes("html.js:not(.enter-live)[data-enter]:not([data-entered]){animation:enter-failsafe0s4sforwards;}"), "안전장치 규칙");
   assert.ok(css.includes("@keyframesenter-failsafe{to{opacity:1;transform:none;}}"), "안전장치 키프레임");
 });
+
+test("이메일은 화면 너비에 맞춰 한 줄로, 넘치면 @ 앞에서만 줄바꿈", () => {
+  const css = allCss().replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "");
+  // 덱에서 Contact 는 내용 너비로 잡히는 상자라, 크기 가두기(container-type)를 걸면 제목이 두 줄로 눌린다
+  assert.doesNotMatch(css, /\.contact[\w-]*\{[^}]*container-type/);
+  // 데스크톱·휴대폰 둘 다: 고정 크기와 "화면 너비 − 양옆 여백"에 비례한 크기 중 작은 쪽
+  const sizes = [...css.matchAll(/\.contact-email\{[^}]*font-size:([^;}]+)/g)].map((m) => m[1]);
+  assert.equal(sizes.length, 2, `데스크톱·휴대폰 규칙 두 개: ${sizes}`);
+  for (const s of sizes) assert.match(s, /^min\([\d.]+rem,calc\(\(100vw-2\*var\(--wrap-pad\)\)\*\.\d+\)\)$/);
+  assert.ok(!css.includes(".contact-title,.contact-email{"), "휴대폰에서 이메일을 제목과 같은 고정 크기로 묶지 않는다");
+  // 그래도 넘치면 @ 앞에서 끊긴다
+  const tsx = readFileSync("components/home/Contact.tsx", "utf8");
+  assert.match(tsx, /<wbr\s*\/>/);
+});

@@ -98,7 +98,9 @@
 .contact-title{ margin:0; font-family:var(--serif-ko); font-weight:700; font-size:3.75rem; line-height:1.3; letter-spacing:-.01em; }
 .contact-desc{ margin:1.25rem 0 0; font-size:1.25rem; line-height:1.6; }
 .contact-links{ display:flex; flex-direction:column; align-items:flex-start; gap:1.125rem; margin-top:3rem; }
-.contact-email{ font-size:2.5rem; text-underline-offset:.5rem; overflow-wrap:anywhere; }
+/* 이메일은 한 줄로: 글자 너비가 글자 크기의 약 12배다. 상자는 화면 너비 − 양옆 여백의 4/6 이므로
+   그 5.3% 를 넘지 않게(휴대폰은 한 칸이라 8%). 그래도 넘치면 @ 앞(<wbr/>)에서 끊긴다 */
+.contact-email{ font-size:min(2.5rem, calc((100vw - 2 * var(--wrap-pad)) * .053)); text-underline-offset:.5rem; overflow-wrap:anywhere; }
 .contact-gh{ font-size:1.25rem; }
 
 .site-footer{ margin-top:8.75rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark); display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem 2rem; font-size:.875rem; }
@@ -127,5 +129,6 @@
   .chapter .wrap.sec{ padding-top:5.5rem; padding-bottom:5.5rem; }
   .work-chapter--first .wrap.sec{ padding-bottom:0; }
 
-  .works-title, .contact-title, .contact-email{ font-size:2.25rem; }
+  .works-title, .contact-title{ font-size:2.25rem; }
+  .contact-email{ font-size:min(2.25rem, calc((100vw - 2 * var(--wrap-pad)) * .08)); }
 }
