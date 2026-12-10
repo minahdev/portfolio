@@ -1,0 +1,93 @@
+/* ============================================================
+   덱 — 메인을 "한 화면씩 넘기기"로 보여 준다.
+   기본(폴백)은 평범한 세로 스크롤. 스냅은 .js-deck(JS 가 켬) + 충분히 큰 화면에서만.
+   상세 페이지에는 #deck 이 없고, 부트 스크립트도 "/" 에서만 .js-deck 을 붙인다.
+   ============================================================ */
+.deck{ --deck-ready:0; }
+
+/* 폴백(휴대폰·작은 창) — 장 대부분이 화면보다 길어서 mandatory 로 가두면 내용이 잘린다.
+   proximity: 장 머리 근처에서 멈췄을 때만 붙고, 긴 장의 중간을 읽는 동안에는 자유롭게 흐른다. */
+html.js:not(.js-deck):has(#deck){ scroll-snap-type:y proximity; }
+.js:not(.js-deck) .chapter{ scroll-snap-align:start; }
+
+/* ⚠ 이 조건은 lib/deck-query.ts 의 DECK_QUERY 와 같은 값이다(테스트가 확인).
+   JS 는 이 블록이 .deck 에 심는 --deck-ready 를 읽어 "CSS 가 실제로 덱을 열었는가"로 판정한다. */
+@media (min-width: 992px) and (min-height: 600px){
+  /* 화면 비율 고정 — 기준 화면(맥북 14" 크롬 전체 창, 1512×860)에서 보이는 모습 그대로를
+     어느 모니터에서나 같은 비율로 키우거나 줄여 보여 준다. 모든 치수가 rem 이라 html 글자 크기가 곧 배율이다.
+     폭과 높이 중 더 빠듯한 쪽에 맞춰서 내용이 잘리지 않는다. 기준 화면을 바꾸려면 1512·860 을 같이 고친다. */
+  html{ font-size:min(calc(100vw * 16 / 1512), calc(100vh * 16 / 860)); }
+
+  .deck{ --deck-ready:1; }
+
+  html.js-deck, .js-deck body{ height:100%; }
+  .js-deck body{ overflow:hidden; }
+
+  /* 머리 띠는 위에 고정. 휠이 띠 위에서 굴러도 .deck 으로 가도록 배경만 투과시킨다. */
+  .js-deck .site-header{ position:fixed; top:0; left:0; right:0; pointer-events:none; }
+  .js-deck .site-header .menu-button,
+  .js-deck .site-header .site-nav{ pointer-events:auto; }
+  /* 검은 장을 볼 때는 띠도 검게 — 글씨는 흰색 */
+  .js-deck .site-header[data-tone="dark"]{ background:var(--band); color:var(--paper); border-bottom-color:var(--rule-dark); }
+  .js-deck .site-header[data-tone="dark"] .menu-button{ background:var(--rule-dark); }
+  .js-deck .site-header[data-tone="dark"] .menu-button > span{ background:var(--paper); }
+
+  .js-deck .deck{
+    height:100%;
+    overflow-y:auto; overflow-x:hidden;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    overscroll-behavior-y:contain;
+  }
+  .js-deck .deck:focus{ outline:none; }
+  /* 높이 체인: .deck(100%) → #main(100%) → .chapter(min-height:100%) */
+  .js-deck #main{ height:100%; }
+  /* 긴 장이 섞이면 강제 스냅을 풀어 준다 (가두지 않기) */
+  .js-deck .deck.is-loose{ scroll-snap-type:y proximity; }
+
+  .js-deck .chapter{
+    min-height:100%;
+    scroll-snap-align:start; scroll-snap-stop:always;
+    display:grid;
+    /* safe: 넘치는 순간 정렬이 start 로 되돌아가 위쪽이 잘리지 않는다 */
+    align-content:safe center;
+    padding-top:calc(var(--header-h) + 1.5rem);
+    padding-bottom:2.5rem;
+  }
+  /* 안전장치: 내용이 화면보다 길면 그 장만 스냅을 풀고 자연 높이로 */
+  .js-deck .chapter.is-tall{
+    min-height:auto; display:block;
+    scroll-snap-align:none; scroll-snap-stop:normal;
+    padding-bottom:4rem;
+  }
+  /* 장의 위아래 여백은 장이 맡는다 */
+  .js-deck .chapter .wrap.sec{ padding-top:0; padding-bottom:0; }
+
+  /* ---- 장마다 한 화면에 담기 위한 치수 (기준 화면 1512×860 에서 맞춤) ---- */
+
+  /* ① 사진이 화면 아래 끝에 닿게 — 시안에서 사진은 섹션 아래 선에 붙어 있다 */
+  .js-deck .chapter.hero{ padding-top:var(--header-h); padding-bottom:0; }
+  .js-deck .hero-grid{ min-height:calc(100vh - var(--header-h)); }
+
+  /* ② */
+  .js-deck .about-grid{ row-gap:2.5rem; }
+  .js-deck .about-statements{ gap:1.75rem; }
+  .js-deck .about-stats{ padding-top:2rem; }
+
+  /* ③ */
+  .js-deck .ts-grid{ row-gap:3.5rem; }
+  .js-deck .tl{ padding-block:1.25rem; }
+
+  /* ④ */
+  .js-deck .works-intro + .work{ margin-top:3rem; }
+
+  /* ⑥ 꼬리말은 화면 아래 끝에, 본문은 남은 높이의 가운데에 */
+  .js-deck .chapter.contact{ align-content:stretch; padding-bottom:1.5rem; }
+  .js-deck .contact .wrap.sec{ display:flex; flex-direction:column; }
+  .js-deck .contact .g6{ margin-block:auto; }
+  .js-deck .contact .site-footer{ margin-top:2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .js-deck .deck{ scroll-behavior:auto; }
+}

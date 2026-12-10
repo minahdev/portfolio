@@ -20,9 +20,10 @@ const signature = Herr_Von_Muellerhoff({ subsets: ["latin"], weight: "400", vari
 /**
  * 첫 페인트 전에 <html> 에 .js / .js-deck 을 심는다.
  * 하이드레이션 뒤에 붙이면 "긴 세로 스크롤 → 덱" 으로 레이아웃이 한 번 튄다.
+ * 덱은 메인("/")에만 있다 — 상세 페이지를 바로 열 때 화면이 잠기지 않도록 경로도 본다.
  * 최종 판정은 site-behaviors 가 다시 하므로 여기서는 미디어쿼리만 본다.
  */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(window.matchMedia('${DECK_QUERY}').matches){d.classList.add('js-deck');}}catch(e){}})();`;
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&window.matchMedia('${DECK_QUERY}').matches){d.classList.add('js-deck');}}catch(e){}})();`;
 
 const title = `${site.name} · ${site.role} 포트폴리오`;
 

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { site, nav, chapters, hero, about, works, getWork } from "../lib/content.ts";
+import { chapterAt } from "../lib/chapter-at.ts";
+import { DECK_QUERY } from "../lib/deck-query.ts";
 
 const walk = (dir, ext) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(dir, e.name), ext) : e.name.endsWith(ext) ? [join(dir, e.name)] : []);
@@ -59,4 +61,20 @@ test("글씨 색은 검정 또는 흰색만", () => {
 
 test("한글은 단어 단위로 줄바꿈", () => {
   assert.match(allCss(), /word-break\s*:\s*keep-all/);
+});
+
+test("chapterAt", () => {
+  const r = [{ id: "a", top: 0, bottom: 100 }, { id: "b", top: 100, bottom: 200 }];
+  assert.equal(chapterAt(r, 0), "a");
+  assert.equal(chapterAt(r, 99.5), "a");
+  assert.equal(chapterAt(r, 100), "b");
+  assert.equal(chapterAt(r, -5), "a");
+  assert.equal(chapterAt(r, 500), "b");
+  assert.equal(chapterAt([], 10), null);
+});
+
+test("덱 조건과 배율이 CSS 와 같다", () => {
+  const css = allCss().replace(/\s+/g, "");
+  assert.ok(css.includes("@media" + DECK_QUERY.replace(/\s+/g, "")), "DECK_QUERY 미디어쿼리");
+  assert.ok(css.includes("font-size:min(calc(100vw*16/1512),calc(100vh*16/860))"), "기준 화면 배율");
 });

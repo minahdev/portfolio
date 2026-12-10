@@ -1,4 +1,5 @@
 import { GridLines } from "@/components/GridLines";
+import { SiteBehaviors } from "@/components/SiteBehaviors";
 import { SiteHeader } from "@/components/SiteHeader";
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
@@ -24,6 +25,7 @@ export default function Home() {
           <Contact />
         </main>
       </div>
+      <SiteBehaviors />
     </>
   );
 }
