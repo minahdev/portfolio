@@ -77,9 +77,9 @@ html.js:not(.js-deck):has(#deck){ scroll-snap-type:y proximity; }
   .js-deck .about-statements{ gap:1.75rem; }
   .js-deck .about-stats{ padding-top:2rem; }
 
-  /* ③ */
-  .js-deck .ts-grid{ row-gap:3.5rem; }
-  .js-deck .tl{ padding-block:1.25rem; }
+  /* ③ Timeline 네 줄 + Skills 가 한 화면에 들어가게 (줄 하나 = 약 6rem) */
+  .js-deck .ts-grid{ row-gap:2.5rem; }
+  .js-deck .tl{ padding-block:1rem; }
 
   /* ④ */
   .js-deck .works-intro + .work{ margin-top:3rem; }

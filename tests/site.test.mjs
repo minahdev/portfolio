@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { site, nav, chapters, hero, about, works, getWork } from "../lib/content.ts";
+import { site, nav, chapters, hero, about, works, getWork, timeline } from "../lib/content.ts";
 import { chapterAt } from "../lib/chapter-at.ts";
 import { DECK_QUERY } from "../lib/deck-query.ts";
 import { deckKeyAction } from "../lib/deck-keys.ts";
@@ -189,4 +189,15 @@ test("탭 아이콘은 서명 M — 검정·흰색만, 아이폰·옛 브라우�
   const ico = readFileSync("app/favicon.ico");
   assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 2]);
   assert.deepEqual([ico[6], ico[22]], [16, 32]);
+});
+
+test("Timeline: 지금 하는 일이 맨 위, 나머지는 시작한 때가 늦은 순 — AX Academy 960시간 과정 포함", () => {
+  assert.deepEqual(timeline.items.map((i) => [i.period, i.title]), [
+    ["2026.06 – 현재", "Pace · 1인 개발"],
+    ["2026.08 – 2026.10", "Team Seuk · Arda ATS 프론트엔드 · 앱"],
+    ["2026.04 – 2026.10", "IBM × Red Hat · AX Academy"],
+    ["2022.03 – 2026.02", "전주대학교 · 스마트미디어학과"],
+  ]);
+  assert.equal(timeline.items[2].desc, "K-디지털 트레이닝 · AI Transformation 과정 960시간");
+  assert.deepEqual(timeline.items.map((i) => Boolean(i.now)), [true, false, false, false]);
 });

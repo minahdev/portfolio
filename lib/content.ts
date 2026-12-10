@@ -122,6 +122,11 @@ export const timeline: { title: string; items: { period: string; title: string; 
       desc: "AI 채용 관리 시스템의 담당자용 웹(React)과 지원자용 앱(Flutter)",
     },
     {
+      period: "2026.04 – 2026.10",
+      title: "IBM × Red Hat · AX Academy",
+      desc: "K-디지털 트레이닝 · AI Transformation 과정 960시간",
+    },
+    {
       period: "2022.03 – 2026.02",
       title: "전주대학교 · 스마트미디어학과",
       desc: "헬스 동아리 회장 1년 · 부회장 1년",
