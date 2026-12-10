@@ -126,3 +126,38 @@ test("메인을 떠날 때 지금 장을 주소에 남긴다(뒤로 가기로 �
   assert.equal(hashToRemember("works", "https://minahdev.cloud/works/pace", "https://minahdev.cloud/#works"), null);
   assert.equal(hashToRemember(null, "https://minahdev.cloud/works/pace", here), null);
 });
+
+/** css 안에서 prelude(예: "@media(prefers-reduced-motion:no-preference)") 로 시작하는 블록들의 [시작, 끝] */
+function blockRanges(css, prelude) {
+  const ranges = [];
+  let from = 0;
+  for (;;) {
+    const at = css.indexOf(prelude + "{", from);
+    if (at < 0) return ranges;
+    let depth = 0;
+    let i = at + prelude.length;
+    for (; i < css.length; i++) {
+      if (css[i] === "{") depth++;
+      else if (css[i] === "}" && --depth === 0) break;
+    }
+    ranges.push([at, i]);
+    from = i;
+  }
+}
+
+test("등장 효과: 동작 줄이기를 켠 사람에게는 움직이지 않는다", () => {
+  // 주석은 규칙이 아니므로 빼고 본다
+  const css = allCss().replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "");
+  const safe = blockRanges(css, "@media(prefers-reduced-motion:no-preference)");
+  const uses = [...css.matchAll(/\[data-enter/g)].map((m) => m.index);
+  assert.ok(uses.length > 0, "등장 효과 규칙이 있다");
+  for (const at of uses) {
+    assert.ok(safe.some(([s, e]) => at > s && at < e), `동작 줄이기 블록 밖에 [data-enter 규칙: …${css.slice(at - 40, at + 40)}…`);
+  }
+});
+
+test("등장 효과: 스크립트가 붙지 못해도 4초 뒤에는 그냥 보인다", () => {
+  const css = allCss().replace(/\s+/g, "");
+  assert.ok(css.includes("html.js:not(.enter-live)[data-enter]:not([data-entered]){animation:enter-failsafe0s4sforwards;}"), "안전장치 규칙");
+  assert.ok(css.includes("@keyframesenter-failsafe{to{opacity:1;transform:none;}}"), "안전장치 키프레임");
+});

@@ -36,6 +36,7 @@ app/styles/base.css       색·서체 토큰, 머리 띠, 전체 화면 메뉴, 
 app/styles/home.css       메인 장들
 app/styles/deck.css       한 화면씩 넘기기(덱)와 화면 배율
 app/styles/detail.css     상세 페이지
+app/styles/enter.css      등장 효과(장마다 처음 한 번 양옆에서 들어와 맞춰짐)
 components/home/          메인 장별 마크업
 components/detail/        상세 페이지 마크업
 components/MenuButton.tsx 햄버거 + 전체 화면 메뉴(<dialog>)
@@ -45,6 +46,7 @@ lib/site-behaviors.ts     덱 켜고 끄기, 머리 띠 색·내비 굵기 따�
 lib/deck-query.ts         덱이 켜지는 화면 조건
 lib/chapter-at.ts         지금 보이는 장 고르기
 lib/deck-keys.ts          덱 밖에 포커스가 있을 때 넘겨 줄 키
+lib/chapter-enter.ts      등장 효과를 언제 틀지(처음 화면에 들어올 때 한 번)
 tests/site.test.mjs       검사(node:test) — 콘텐츠 모양, 사진 파일, 글씨 색, 덱 조건
 ```
 
@@ -70,3 +72,9 @@ npx tsc --noEmit     # 타입만 따로
 - 새 CSS 는 px 대신 rem(시안 px ÷ 16)으로 쓴다. px 로 적으면 그 요소만 배율을 따라가지 않는다.
 - 장 내용이 한 화면보다 길어지면 그 장만 자동으로 길게 풀린다(`is-tall`).
 - `/pace` 는 `https://pace.minahdev.cloud` 로 보낸다(`next.config.ts`).
+
+## 등장 효과
+
+- 메인의 장마다 **처음 보일 때 한 번**, 왼쪽 부분은 왼쪽에서·오른쪽 부분은 오른쪽에서 들어와 제자리에 맞춰진다. 다시 보면 가만히 있다.
+- 움직일 부분에 `data-enter="left"` 또는 `data-enter="right"` 를 붙이면 된다(화면에 보이는 쪽 기준).
+- 기기에서 "동작 줄이기"를 켠 사람에게는 움직이지 않는다. 스크립트가 붙지 못해도 4초 뒤에는 그냥 보인다(둘 다 `npm test` 가 확인).

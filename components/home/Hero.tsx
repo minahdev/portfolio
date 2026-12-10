@@ -9,7 +9,7 @@ export function Hero() {
     <Chapter id="home" className="hero">
       <div className="wrap">
         <div className="g6 hero-grid">
-          <div className="hero-copy">
+          <div className="hero-copy" data-enter="left">
             <p className="hero-greeting">{hero.greeting}</p>
             <h1 className="hero-title">
               <Lines lines={hero.titleLines} />
@@ -26,7 +26,7 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <div className="hero-photo">
+          <div className="hero-photo" data-enter="right">
             <Image
               src={photo.src}
               alt={photo.alt}

@@ -10,16 +10,18 @@ export function WorkChapter({ work, intro }: { work: Work; intro?: typeof worksI
   const index = works.indexOf(work);
   const position = index === 0 ? "work-chapter--first" : index === works.length - 1 ? "work-chapter--last" : "";
   const detailHref = `/works/${work.slug}`;
+  // 두 번째 프로젝트부터 사진·글 좌우가 번갈아 바뀐다 — 들어오는 방향도 화면에 보이는 쪽을 따른다
+  const flip = index % 2 === 1;
   return (
     <Chapter id={work.chapterId} className={`work-chapter ${position}`.trim()}>
       <div className="wrap sec">
         {intro && (
           <div className="g6 works-intro">
-            <div className="works-head">
+            <div className="works-head" data-enter="left">
               <p className="eyebrow-num">{intro.num}</p>
               <p className="section-label">{intro.eyebrow}</p>
             </div>
-            <div className="works-title-col">
+            <div className="works-title-col" data-enter="right">
               <h2 className="works-title">
                 <Lines lines={intro.titleLines} />
               </h2>
@@ -27,8 +29,8 @@ export function WorkChapter({ work, intro }: { work: Work; intro?: typeof worksI
             </div>
           </div>
         )}
-        <article className={index % 2 === 1 ? "g6 work work--flip" : "g6 work"}>
-          <div className="work-photo">
+        <article className={flip ? "g6 work work--flip" : "g6 work"}>
+          <div className="work-photo" data-enter={flip ? "right" : "left"}>
             <Image
               src={work.cover.src}
               alt={work.cover.alt}
@@ -38,7 +40,7 @@ export function WorkChapter({ work, intro }: { work: Work; intro?: typeof worksI
             />
             <span className="work-label">{work.photoLabel}</span>
           </div>
-          <div className="work-text">
+          <div className="work-text" data-enter={flip ? "left" : "right"}>
             <p className="work-kicker">
               <span className="work-num">{work.num}</span>
               <span className="work-kind">

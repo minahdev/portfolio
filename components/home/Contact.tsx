@@ -6,11 +6,11 @@ export function Contact() {
     <Chapter id="contact" className="contact">
       <div className="wrap sec">
         <div className="g6">
-          <div className="contact-head">
+          <div className="contact-head" data-enter="left">
             <p className="eyebrow-num">{contact.num}</p>
             <p className="section-label">{contact.eyebrow}</p>
           </div>
-          <div className="contact-body">
+          <div className="contact-body" data-enter="right">
             <h2 className="contact-title">{contact.title}</h2>
             <p className="contact-desc">{contact.description}</p>
             <div className="contact-links">

@@ -7,8 +7,8 @@ export function TimelineSkills() {
     <Chapter id="timeline" className="timeline">
       <div className="wrap sec">
         <div className="g6 ts-grid">
-          <h3 className="ts-title">{timeline.title}</h3>
-          <ol className="tl-list">
+          <h3 className="ts-title" data-enter="left">{timeline.title}</h3>
+          <ol className="tl-list" data-enter="right">
             {timeline.items.map((item) => (
               <li key={item.period} className="tl">
                 <span className="tl-period">{item.period}</span>
@@ -22,8 +22,8 @@ export function TimelineSkills() {
               </li>
             ))}
           </ol>
-          <h3 className="ts-title">{skills.title}</h3>
-          <div className="skills-grid">
+          <h3 className="ts-title" data-enter="left">{skills.title}</h3>
+          <div className="skills-grid" data-enter="right">
             {skills.groups.map((g) => (
               <div key={g.num} className="skill-group">
                 <p className="skill-num">{g.num}</p>
