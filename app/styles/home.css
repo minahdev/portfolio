@@ -1,0 +1,134 @@
+/* 메인 페이지의 장 6개 — 시안 Main.dc.html 의 치수 그대로 (px ÷ 16) */
+
+.sec{ padding-block:7.5rem; }
+
+/* ① Home ---------------------------------------------------- */
+.hero-grid{ min-height:47.5rem; }
+.hero-copy{ grid-column:2/5; grid-row:1; align-self:center; position:relative; z-index:2; padding-top:1.5rem; }
+.hero-greeting{ margin:0 0 1.125rem; font-family:var(--serif-en); font-style:italic; font-size:1.625rem; }
+/* min(…, 8vw): 덱이 아닌 좁은 데스크톱 폭에서 "Full-stack" 이 끊기지 않게. 덱·기준 화면에서는 늘 7rem 이 이긴다 */
+.hero-title{ margin:0; font-family:var(--serif-en); font-weight:700; font-size:min(7rem, 8vw); line-height:1; letter-spacing:-.01em; }
+.hero-intro{ margin:2.25rem 0 0; font-size:1.25rem; line-height:1.6; }
+.hero-intro strong{ font-weight:700; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:2.25rem; margin-top:2.75rem; }
+.hero-actions a{ font-size:1.375rem; }
+
+.hero-photo{
+  grid-column:4/7; grid-row:1; align-self:end; justify-self:start;
+  margin-left:2.5rem; position:relative; width:32.5rem; max-width:100%;
+  /* 서명 글씨가 사진 폭을 따라 커지고 작아지도록 */
+  container-type:inline-size;
+}
+.hero-photo img{ width:100%; height:auto; filter:grayscale(1); }
+/* 시안: 사진 폭 520px 에서 58px → 폭의 11.15% */
+.hero-signature{ position:absolute; font-family:var(--sig); font-size:11.15cqi; line-height:1; color:#fff; white-space:nowrap; }
+
+.hero-vtext{ grid-column:1/2; grid-row:1; align-self:end; justify-self:start; padding:0 0 3rem 1.25rem; display:flex; flex-direction:column; align-items:center; gap:1rem; }
+.hero-vtext-label{ writing-mode:vertical-rl; transform:rotate(180deg); font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; }
+.hero-vtext-line{ display:block; width:1px; height:3.5rem; background:var(--bar); }
+
+/* ② About me ------------------------------------------------ */
+.about .sec{ padding-top:8.75rem; padding-bottom:7.5rem; }
+.about-grid{ row-gap:4.5rem; }
+.about-head{ grid-column:1/3; }
+.about-statements{ grid-column:3/5; display:flex; flex-direction:column; gap:2.75rem; padding-right:2.5rem; }
+.about-statements p{ margin:0; font-family:var(--serif-ko); font-size:1.625rem; line-height:1.6; }
+.about-photo{ grid-column:5/7; position:relative; padding:0 0 1.5rem 1.5rem; }
+.about-photo-block{ position:absolute; left:0; bottom:0; width:calc(100% - 1.5rem); height:calc(100% - 1.5rem); background:var(--rule-dark); }
+.about-photo-frame{ position:relative; aspect-ratio:1/1; }
+.about-photo-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1); }
+.about-stats{ grid-column:3/7; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:1.5rem; border-top:1px solid var(--rule-dark); padding-top:3rem; }
+.stat-value{ margin:0; font-family:var(--serif-en); font-weight:700; font-size:4rem; line-height:1; }
+.stat-unit{ margin-left:.375rem; font-family:var(--sans-ko); font-size:1.125rem; font-weight:500; }
+.stat-label{ margin:.875rem 0 0; font-size:.9375rem; }
+
+/* ③ Timeline · Skills --------------------------------------- */
+.ts-grid{ row-gap:6rem; }
+.ts-title{ grid-column:1/3; margin:0; font-size:1.25rem; font-weight:700; }
+.tl-list{ grid-column:3/7; list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule); }
+.tl{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:1.75rem 0; border-top:1px solid var(--rule); }
+.tl-period{ font-size:.875rem; padding-top:.3125rem; }
+.tl-body{ grid-column:2/5; }
+.tl-title{ margin:0; font-size:1.25rem; font-weight:700; display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.tl-now{ font-size:.6875rem; font-weight:700; letter-spacing:.14em; color:#fff; background:var(--band); padding:.25rem .5rem; }
+.tl-desc{ margin:.5rem 0 0; font-size:1rem; line-height:1.6; }
+.skills-grid{ grid-column:3/7; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:2rem; }
+.skill-group{ padding-right:1.25rem; }
+.skill-num{ margin:0; font-size:.8125rem; letter-spacing:.12em; }
+.skill-label{ margin:.375rem 0 .875rem; font-size:1.125rem; font-weight:700; }
+.skill-items{ margin:0; font-size:1rem; line-height:1.9; }
+
+/* ④⑤ Works -------------------------------------------------- */
+/* 시안에서 두 프로젝트는 한 섹션(위 120 · 사이 120 · 아래 140)이었다. 장으로 나눠도 평범한 스크롤에서는 같은 간격이 되게 한다. */
+.work-chapter--first .sec{ padding-bottom:0; }
+.work-chapter--last .sec{ padding-bottom:8.75rem; }
+
+.works-head{ grid-column:1/3; }
+.works-title-col{ grid-column:3/7; }
+.works-title{ margin:0; font-family:var(--serif-ko); font-weight:700; font-size:3.25rem; line-height:1.3; letter-spacing:-.01em; }
+.works-desc{ margin:1.5rem 0 0; max-width:40rem; font-size:1.125rem; line-height:1.7; }
+.works-intro + .work{ margin-top:6rem; }
+
+.work{ align-items:center; }
+.work-photo{ grid-column:1/4; grid-row:1; position:relative; aspect-ratio:2000/989; }
+.work-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:1px solid var(--frame); }
+.work-label{ position:absolute; left:0; bottom:0; background:var(--band); color:#fff; font-size:.75rem; letter-spacing:.12em; padding:.5rem .875rem; }
+.work-text{ grid-column:4/7; grid-row:1; padding-left:3.5rem; }
+.work--flip .work-photo{ grid-column:4/7; }
+.work--flip .work-text{ grid-column:1/4; padding-left:0; padding-right:3.5rem; }
+
+.work-kicker{ margin:0; display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+.work-num{ font-family:var(--serif-en); font-style:italic; font-size:1.75rem; }
+.work-kind{ font-size:.8125rem; letter-spacing:.12em; }
+.work-title{ margin:1rem 0 0; font-family:var(--serif-en); font-weight:700; font-size:3.25rem; line-height:1.1; }
+.work-title a{ text-decoration:none; }
+.work-tagline{ margin:.625rem 0 0; font-family:var(--serif-ko); font-weight:700; font-size:1.25rem; line-height:1.5; }
+.work-summary{ margin:1.25rem 0 0; font-size:1rem; line-height:1.75; }
+.work-facts{ margin:1.5rem 0 0; display:grid; grid-template-columns:4rem minmax(0,1fr); row-gap:.5rem; font-size:.9375rem; line-height:1.6; }
+.work-facts dd{ margin:0; }
+.work-facts strong{ font-weight:700; }
+.work-links{ display:flex; flex-wrap:wrap; gap:1.75rem; margin-top:1.75rem; }
+.work-links a{ font-size:1.0625rem; text-underline-offset:.3125rem; }
+.work-links .work-more{ font-weight:700; }
+
+/* ⑥ Contact ------------------------------------------------- */
+.contact .sec{ padding-top:8.75rem; padding-bottom:3rem; }
+.contact-head{ grid-column:1/3; }
+.contact-body{ grid-column:3/7; }
+.contact-title{ margin:0; font-family:var(--serif-ko); font-weight:700; font-size:3.75rem; line-height:1.3; letter-spacing:-.01em; }
+.contact-desc{ margin:1.25rem 0 0; font-size:1.25rem; line-height:1.6; }
+.contact-links{ display:flex; flex-direction:column; align-items:flex-start; gap:1.125rem; margin-top:3rem; }
+/* 이메일은 한 줄로: 글자 너비가 글자 크기의 약 12배다. 상자는 화면 너비 − 양옆 여백의 4/6 이므로
+   그 5.3% 를 넘지 않게(휴대폰은 한 칸이라 8%). 그래도 넘치면 @ 앞(<wbr/>)에서 끊긴다 */
+.contact-email{ font-size:min(2.5rem, calc((100vw - 2 * var(--wrap-pad)) * .053)); text-underline-offset:.5rem; overflow-wrap:anywhere; }
+.contact-gh{ font-size:1.25rem; }
+
+.site-footer{ margin-top:8.75rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark); display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem 2rem; font-size:.875rem; }
+.site-footer-stamp{ letter-spacing:.12em; }
+.site-footer a{ text-decoration:none; }
+
+/* 덱이 꺼진 좁은 데스크톱 폭(861–991px, 또는 낮고 좁은 창) — 배율이 없어서 시안 배치가 겹친다.
+   사진을 오른쪽 두 칸으로 물려 소개 글과 겹치지 않게 한다. */
+@media (min-width:861px) and (max-width:991px), (min-width:992px) and (max-width:1243px) and (max-height:599px){
+  /* container-type 때문에 폭을 내용에서 못 얻으니 칸을 채우게 한다 */
+  .hero-photo{ grid-column:5/7; margin-left:0; width:auto; justify-self:stretch; }
+}
+
+/* 휴대폰 — 시안의 860px 규칙 ---------------------------------- */
+@media (max-width:860px){
+  .wrap .g6, .wrap .tl{ grid-template-columns:minmax(0,1fr); row-gap:2rem; }
+  .wrap .g6 > *, .wrap .tl > *{ grid-column:1/-1; grid-row:auto; padding-left:0; padding-right:0; }
+  .wrap .tl{ row-gap:.5rem; }
+  .wrap .about-stats, .wrap .skills-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2rem; }
+
+  .hero-vtext{ display:none; }
+  .hero-grid{ min-height:0; padding-top:3.5rem; }
+  .hero-title{ font-size:3.75rem; }
+  .hero-photo{ margin-left:0; justify-self:center; }
+
+  .chapter .wrap.sec{ padding-top:5.5rem; padding-bottom:5.5rem; }
+  .work-chapter--first .wrap.sec{ padding-bottom:0; }
+
+  .works-title, .contact-title{ font-size:2.25rem; }
+  .contact-email{ font-size:min(2.25rem, calc((100vw - 2 * var(--wrap-pad)) * .08)); }
+}

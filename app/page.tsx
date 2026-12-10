@@ -1,37 +1,30 @@
-import { About } from "@/components/About";
-import { Grain, ProgressBar, Rail } from "@/components/Chrome";
-import { Contact } from "@/components/Contact";
-import { Hero } from "@/components/Hero";
+import { GridLines } from "@/components/GridLines";
 import { SiteBehaviors } from "@/components/SiteBehaviors";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Skills } from "@/components/Skills";
-import { WorksPanel } from "@/components/Works";
-import { worksPages } from "@/lib/content";
+import { About } from "@/components/home/About";
+import { Contact } from "@/components/home/Contact";
+import { Hero } from "@/components/home/Hero";
+import { TimelineSkills } from "@/components/home/TimelineSkills";
+import { WorkChapter } from "@/components/home/WorkChapter";
+import { works, worksIntro } from "@/lib/content";
 
-export default function Page() {
+/** 메인 — 장 6개. 넓은 화면에서는 .deck 이 스크롤 컨테이너가 되어 한 장씩 넘어간다(app/styles/deck.css). */
+export default function Home() {
   return (
     <>
-      <a className="skip" href="#main">
-        본문으로 건너뛰기
-      </a>
-      <ProgressBar />
-      <Grain />
-      <SiteHeader />
-
-      {/* 덱 모드(≥992×700)에서는 body 가 아니라 이 .deck 이 실제 스크롤러다 */}
+      <GridLines />
+      <SiteHeader current="home" />
       <div className="deck" id="deck">
-        <main id="main" tabIndex={-1}>
+        <main id="main">
           <Hero />
-          {worksPages.map((page, i) => (
-            <WorksPanel key={i} page={page} index={i} />
-          ))}
           <About />
-          <Skills />
+          <TimelineSkills />
+          {works.map((work, i) => (
+            <WorkChapter key={work.slug} work={work} intro={i === 0 ? worksIntro : undefined} />
+          ))}
           <Contact />
         </main>
       </div>
-
-      <Rail />
       <SiteBehaviors />
     </>
   );

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Pace — 프로젝트 상세</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#000000}
+.dark a{color:#ffffff}.dark a:hover{color:#ffffff}
+@media (max-width:860px){
+.wrap{padding-left:20px!important;padding-right:20px!important}
+.g6,.sub4,.tl{grid-template-columns:minmax(0,1fr)!important;row-gap:32px!important}
+.g6>*,.tl>*{grid-column:1 / -1!important;grid-row:auto!important;padding-left:0!important;padding-right:0!important}
+.sub4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.tl{row-gap:8px!important}
+.nav,.gridlines{display:none!important}
+.sec{padding-top:72px!important;padding-bottom:72px!important}
+.hx{font-size:72px!important}
+.big{font-size:40px!important}
+}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; background: #ffffff; color: #000000; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all">
+
+<sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}">
+<div class="gridlines" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; right: 0; pointer-events: none; z-index: 0">
+<div style="box-sizing: border-box; max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 72px">
+<div style="height: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-right: 1px solid #ececec">
+<div style="border-left: 1px solid #ececec"></div><div style="border-left: 1px solid #ececec"></div><div style="border-left: 1px solid #ececec"></div><div style="border-left: 1px solid #ececec"></div><div style="border-left: 1px solid #ececec"></div><div style="border-left: 1px solid #ececec"></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<header style="position: relative; z-index: 2; background: #ffffff; border-bottom: 1px solid #ececec">
+<div class="wrap" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 36px 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<button type="button" aria-label="메뉴 열기" style="width: 52px; height: 52px; border: 0; padding: 0; background: #f1f2f4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; cursor: pointer">
+<span style="display: block; width: 22px; height: 2px; background: #111827"></span>
+<span style="display: block; width: 22px; height: 2px; background: #111827"></span>
+</button>
+<nav class="nav" aria-label="주요 메뉴" style="display: flex; gap: 88px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-decoration: none; color: #000000"><span style="font-size: 12px; letter-spacing: 0.08em">01</span><span style="font-size: 18px; font-weight: 400">Home</span></a>
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-decoration: none; color: #000000"><span style="font-size: 12px; letter-spacing: 0.08em">02</span><span style="font-size: 18px; font-weight: 400">About me</span></a>
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-decoration: none; color: #000000"><span style="font-size: 12px; letter-spacing: 0.08em">03</span><span style="font-size: 18px; font-weight: 700">Works</span></a>
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-decoration: none; color: #000000"><span style="font-size: 12px; letter-spacing: 0.08em">04</span><span style="font-size: 18px; font-weight: 400">Contact</span></a>
+</nav>
+</div>
+</header>
+
+<section style="position: relative; z-index: 1">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 56px 72px 120px">
+<a href="Main.dc.html" style="display: inline-block; font-size: 15px; color: #000000; text-decoration: none">← 전체 작업으로</a>
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 72px">
+<div style="grid-column: 1 / 3">
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 32px; color: #000000">01</p>
+<p style="margin: 8px 0 0; font-size: 13px; letter-spacing: 0.12em; color: #000000">개인 프로젝트</p>
+</div>
+<div style="grid-column: 3 / 7">
+<h1 class="hx" style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -0.01em; color: #000000">Pace</h1>
+<p style="margin: 24px 0 0; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 30px; line-height: 1.5">기분을 남기면 오늘 운동을 골라주는 퍼스널 트레이닝</p>
+<div class="sub4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 24px; margin-top: 64px; padding-top: 28px; border-top: 1px solid #e5e7eb">
+<div style="padding-right: 20px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.12em; color: #000000">역할</p><p style="margin: 0; font-size: 16px; line-height: 1.7">1인 개발<br>기획부터 배포까지</p></div>
+<div style="padding-right: 20px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.12em; color: #000000">기간</p><p style="margin: 0; font-size: 16px; line-height: 1.7">2026.06 – 현재<br>운영 중</p></div>
+<div style="padding-right: 20px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.12em; color: #000000">플랫폼</p><p style="margin: 0; font-size: 16px; line-height: 1.7">웹 (PWA)<br>안드로이드 앱<br>API 서버</p></div>
+<div style="padding-right: 20px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.12em; color: #000000">링크</p><p style="margin: 0; font-size: 16px; line-height: 1.7"><a href="https://pace.minahdev.cloud" style="color: #000000; text-underline-offset: 4px">사이트 보기 ↗</a><br><a href="https://dev.minahdev.cloud/pace/" style="color: #000000; text-underline-offset: 4px">개발 로그 ↗</a></p></div>
+</div>
+</div>
+</div>
+<div style="position: relative; margin-top: 96px; aspect-ratio: 16 / 8">
+<img src="/_blob/3a74623836524aebd0953d54648bc2ee" alt="Pace 로그인 화면" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; box-sizing: border-box; border: 1px solid #e5e5e5">
+</div>
+</div>
+</section>
+
+<section style="position: relative; z-index: 1">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 0 72px 120px">
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<p style="grid-column: 1 / 3; margin: 0; padding-top: 14px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #000000">Overview</p>
+<div style="grid-column: 3 / 7">
+<h2 style="margin: 0 0 40px; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 40px; line-height: 1.3">어떤 서비스인가</h2>
+<div style="display: flex; flex-direction: column; gap: 24px; max-width: 660px">
+<p style="margin: 0; font-size: 19px; line-height: 1.8; color: #000000">Pace는 그날의 기분과 한 줄 일기를 남기면 AI(Google Gemini)가 오늘 할 운동을 하나 골라 주는 퍼스널 트레이닝 서비스입니다. 훈련 일지, 식단, 코치와의 레슨 일정, 운동 커뮤니티를 한곳에서 관리합니다.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.8; color: #000000">웹(Next.js)과 안드로이드 앱(Flutter)이 FastAPI 서버 하나를 함께 쓰고, 바깥에서 서버로 들어오는 문은 Cloudflare Tunnel 하나만 열어 두었습니다. 화면·API·DB·소셜 로그인·배포까지 혼자 만들고 운영합니다.</p>
+</div>
+<div class="sub4" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; margin-top: 64px; padding-top: 28px; border-top: 1px solid #e5e7eb">
+<div style="padding-right: 24px"><p style="margin: 0 0 8px; font-size: 18px; font-weight: 700">회원</p><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #000000">기분 기록, 오늘의 운동 추천, 훈련 기록, 레슨 일정과 기록, 커뮤니티</p></div>
+<div style="padding-right: 24px"><p style="margin: 0 0 8px; font-size: 18px; font-weight: 700">코치</p><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #000000">회원에게 1회용 초대 코드를 주고, 내 회원의 레슨을 관리</p></div>
+<div style="padding-right: 24px"><p style="margin: 0 0 8px; font-size: 18px; font-weight: 700">관리자</p><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #000000">코치 신청 심사와 해제, 공지, 초대 코드 발급, 대시보드</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark" style="position: relative; z-index: 1; background: #0b0b0b; color: #ffffff">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 120px 72px">
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 72px">
+<p style="grid-column: 1 / 3; margin: 0; padding-top: 14px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffffff">In numbers</p>
+<div class="sub4" style="grid-column: 3 / 7; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px">
+<div>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 56px; line-height: 1">0.47<span style="margin-left: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 500; color: #ffffff">초</span></p>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #ffffff">Pace AI 첫 글자까지 걸리는 시간<br>중앙값 · 원래 6.71초</p>
+</div>
+<div>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 56px; line-height: 1">625<span style="margin-left: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 500; color: #ffffff">종</span></p>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #ffffff">식단 검색에 쓰는<br>칼로리 데이터</p>
+</div>
+<div>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 56px; line-height: 1">24,912<span style="margin-left: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 500; color: #ffffff">줄</span></p>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #ffffff">WebView 대신 Flutter로<br>다시 그린 앱 · 45파일</p>
+</div>
+</div>
+<blockquote style="grid-column: 3 / 7; margin: 0; padding-top: 56px; border-top: 1px solid #262626">
+<p style="margin: 0; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 34px; line-height: 1.6">“혼자 만들면 리뷰해 줄 사람이 없다. 무엇을 왜 그렇게 골랐는지 적어두는 것이 나중의 나에게 리뷰가 된다.”</p>
+<p style="margin: 20px 0 0; font-size: 15px; color: #ffffff">— Pace 개발 로그에서</p>
+</blockquote>
+</div>
+</div>
+</section>
+
+<section style="position: relative; z-index: 1">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 120px 72px">
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 80px">
+<p style="grid-column: 1 / 3; margin: 0; padding-top: 14px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #000000">Features</p>
+<div style="grid-column: 3 / 7">
+<h2 style="margin: 0 0 32px; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 40px; line-height: 1.3">주요 기능</h2>
+<ol style="list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #e5e7eb">
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 26px 0; border-top: 1px solid #e5e7eb"><span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #000000">01</span><div><p style="margin: 0; font-size: 20px; font-weight: 700">오늘의 기분</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #000000">8가지 기분(활기참·평온·피곤·무기력·스트레스·불안·우울·짜증) 중에 고르거나 한 줄을 적습니다. 기분을 고르지 않으면 AI가 글을 읽고 짐작합니다.</p></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 26px 0; border-top: 1px solid #e5e7eb"><span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #000000">02</span><div><p style="margin: 0; font-size: 20px; font-weight: 700">오늘의 운동 추천 · Pace AI</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #000000">기분, 일기, 프로필을 보고 오늘의 운동 하나를 추천합니다. Pace AI는 준비·본운동·마무리 카드로 보여 주고, 이어서 대화할 수 있습니다.</p></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 26px 0; border-top: 1px solid #e5e7eb"><span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #000000">03</span><div><p style="margin: 0; font-size: 20px; font-weight: 700">훈련 기록</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #000000">운동·몸무게·식단·물·영양제·메모를 날짜별로 저장합니다. 식단은 칼로리 데이터 625종에서 검색합니다.</p></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 26px 0; border-top: 1px solid #e5e7eb"><span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #000000">04</span><div><p style="margin: 0; font-size: 20px; font-weight: 700">레슨 일정</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #000000">코치에게 받은 1회용 초대 코드(7일 뒤 만료)로 열립니다. 달력과 레슨 카드로 일정을 보고 글·사진·동영상 기록을 남깁니다.</p></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 26px 0; border-top: 1px solid #e5e7eb"><span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #000000">05</span><div><p style="margin: 0; font-size: 20px; font-weight: 700">커뮤니티 · 앱 전용 몸 상태 카드</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #000000">게시글에 사진·동영상을 4개까지 올리고 응원과 댓글을 남깁니다. 앱은 Health Connect와 걸음 센서로 오늘 걸음·수면·심박을 보여 줍니다.</p></div></li>
+</ol>
+</div>
+<div class="sub4" style="grid-column: 1 / 7; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="position: relative; aspect-ratio: 4 / 5"><img src="/_blob/1715ee314d0da97abdc08feac6775370" alt="Pace 웹 홈 화면" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; box-sizing: border-box; border: 1px solid #e5e5e5"></div>
+<div style="position: relative; aspect-ratio: 4 / 5"><img src="/_blob/128231e3362527df2974ac3df543108d" alt="Pace AI 화면" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; box-sizing: border-box; border: 1px solid #e5e5e5"></div>
+<div style="position: relative; aspect-ratio: 4 / 5"><img src="/_blob/4bca954a0b06db536a4ef50b3ddf320e" alt="Pace 모바일 훈련 화면" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; box-sizing: border-box; border: 1px solid #e5e5e5"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="position: relative; z-index: 1">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 0 72px 120px">
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<p style="grid-column: 1 / 3; margin: 0; padding-top: 14px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #000000">Stack</p>
+<div style="grid-column: 3 / 7">
+<h2 style="margin: 0 0 32px; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 40px; line-height: 1.3">기술 스택</h2>
+<dl style="margin: 0; border-bottom: 1px solid #e5e7eb">
+<div class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; border-top: 1px solid #e5e7eb"><dt style="font-size: 15px; color: #000000">웹</dt><dd style="grid-column: 2 / 5; margin: 0; font-size: 17px">Next.js (App Router) · React 19 · TypeScript · Tailwind CSS · PWA</dd></div>
+<div class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; border-top: 1px solid #e5e7eb"><dt style="font-size: 15px; color: #000000">앱</dt><dd style="grid-column: 2 / 5; margin: 0; font-size: 17px">Flutter · Health Connect · 카카오·구글 로그인</dd></div>
+<div class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; border-top: 1px solid #e5e7eb"><dt style="font-size: 15px; color: #000000">백엔드</dt><dd style="grid-column: 2 / 5; margin: 0; font-size: 17px">Python · FastAPI · SQLAlchemy (async) · Alembic</dd></div>
+<div class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; border-top: 1px solid #e5e7eb"><dt style="font-size: 15px; color: #000000">데이터</dt><dd style="grid-column: 2 / 5; margin: 0; font-size: 17px">PostgreSQL + pgvector · Redis</dd></div>
+<div class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; border-top: 1px solid #e5e7eb"><dt style="font-size: 15px; color: #000000">AI</dt><dd style="grid-column: 2 / 5; margin: 0; font-size: 17px">Google Gemini · Ollama (맥에서 도는 Qwen)</dd></div>
+<div class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; border-top: 1px solid #e5e7eb"><dt style="font-size: 15px; color: #000000">인프라</dt><dd style="grid-column: 2 / 5; margin: 0; font-size: 17px">Docker Compose · Cloudflare Tunnel · Vercel</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark" style="position: relative; z-index: 1; background: #0b0b0b; color: #ffffff">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 120px 72px">
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<p style="grid-column: 1 / 3; margin: 0; padding-top: 14px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffffff">Dev log</p>
+<div style="grid-column: 3 / 7">
+<h2 style="margin: 0; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 40px; line-height: 1.3">부딪히고 고친 것들</h2>
+<p style="margin: 16px 0 40px; font-size: 18px; line-height: 1.7; color: #ffffff">개발하면서 생긴 문제와 고친 과정을 개발 로그에 하나씩 남기고 있습니다.</p>
+<div style="border-bottom: 1px solid #262626">
+<a href="https://dev.minahdev.cloud/2026/09/30/native-not-webview/" class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 30px 0; border-top: 1px solid #262626; text-decoration: none; color: #ffffff"><span style="font-size: 14px; color: #ffffff; padding-top: 4px">2026.09.30</span><span style="grid-column: 2 / 5; display: block"><span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.5">WebView로 감싸지 않고 다시 그렸다 ↗</span><span style="display: block; margin-top: 8px; font-size: 16px; line-height: 1.7; color: #ffffff">웹이 이미 돌고 있었지만 센서와 인증 때문에 Flutter로 다시 그렸고, 치수는 웹을 390px 폭에서 실측해 옮겼습니다.</span></span></a>
+<a href="https://dev.minahdev.cloud/2026/11/27/pace-ai-on-my-mac/" class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 30px 0; border-top: 1px solid #262626; text-decoration: none; color: #ffffff"><span style="font-size: 14px; color: #ffffff; padding-top: 4px">2026.11.27</span><span style="grid-column: 2 / 5; display: block"><span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.5">Pace AI를 내 맥의 Qwen으로 ↗</span><span style="display: block; margin-top: 8px; font-size: 16px; line-height: 1.7; color: #ffffff">채팅 요청을 Cloudflare 터널을 거쳐 맥의 Ollama로 보내고, 닿지 않으면 Gemini가 답합니다. 첫 글자 응답이 6.71초에서 0.47초로 당겨졌습니다.</span></span></a>
+<a href="https://dev.minahdev.cloud/2026/08/26/login-timing-leak/" class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 30px 0; border-top: 1px solid #262626; text-decoration: none; color: #ffffff"><span style="font-size: 14px; color: #ffffff; padding-top: 4px">2026.08.26</span><span style="grid-column: 2 / 5; display: block"><span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.5">로그인 응답 시간으로 계정 존재 여부가 샜다 ↗</span><span style="display: block; margin-top: 8px; font-size: 16px; line-height: 1.7; color: #ffffff">실패 응답의 내용을 같게 맞춘 뒤에도 걸리는 시간이 갈렸습니다. 답뿐 아니라 비용까지 같게 만들었습니다.</span></span></a>
+<a href="https://dev.minahdev.cloud/2026/10/01/gemini-404-fallback/" class="tl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 30px 0; border-top: 1px solid #262626; text-decoration: none; color: #ffffff"><span style="font-size: 14px; color: #ffffff; padding-top: 4px">2026.10.01</span><span style="grid-column: 2 / 5; display: block"><span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.5">Gemini 챗이 6시간에 11번 실패했다 ↗</span><span style="display: block; margin-top: 8px; font-size: 16px; line-height: 1.7; color: #ffffff">폴백이 429일 때만 다음 모델로 넘어가서, 모델이 사라질 때 나는 404를 넘기지 못하던 문제를 고쳤습니다.</span></span></a>
+</div>
+<a href="https://dev.minahdev.cloud/pace/" style="display: inline-block; margin-top: 36px; font-size: 17px; color: #ffffff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px">Pace 개발 로그 전체 보기 ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="position: relative; z-index: 1">
+<div class="wrap sec" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 120px 72px 48px">
+<div class="g6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<p style="grid-column: 1 / 3; margin: 0; padding-top: 14px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #000000">Next project</p>
+<div style="grid-column: 3 / 7">
+<a href="Arda.dc.html" style="display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; text-decoration: none; color: #000000"><span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; color: #000000">02</span><span class="big" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 80px; line-height: 1.05">Arda ATS →</span></a>
+<p style="margin: 20px 0 0; font-family: {{koFamily}}; font-weight: {{koWeight}}; font-size: 22px; line-height: 1.5; color: #000000">AI 에이전트가 옆에 붙는 채용 관리 시스템</p>
+</div>
+</div>
+<footer style="margin-top: 120px; padding-top: 28px; border-top: 1px solid #e5e7eb; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 14px; color: #000000">
+<span>© 2026 김민아. 이 사이트는 직접 디자인하고 만들었습니다.</span>
+<a href="Main.dc.html" style="color: #000000; text-decoration: none">← 전체 작업으로</a>
+</footer>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showGrid":{"editor":"boolean","default":true,"section":"Layout"},"koFont":{"editor":"enum","options":["명조","고운바탕","고딕"],"default":"명조","section":"Type"},"$preview":{"width":1440,"height":6700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fonts = {
+      '명조': { family: "'Noto Serif KR', serif", weight: 700 },
+      '고운바탕': { family: "'Gowun Batang', serif", weight: 700 },
+      '고딕': { family: "'Noto Sans KR', sans-serif", weight: 700 }
+    };
+    const ko = fonts[this.props.koFont] || fonts['명조'];
+    return { showGrid: this.props.showGrid ?? true, koFamily: ko.family, koWeight: ko.weight };
+  }
+}
+</script>
+</body>
+</html>

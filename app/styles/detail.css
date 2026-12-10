@@ -1,0 +1,123 @@
+/* ============================================================
+   프로젝트 상세 (/works/[slug]) — 시안 Pace.dc.html·Arda.dc.html
+   px ÷ 16 = rem. 덱이 아니라 그냥 스크롤되는 페이지다.
+   ============================================================ */
+
+.detail > section{ position:relative; z-index:1; }
+.dt-sec{ padding-block:7.5rem; }
+.dt-sec--flush{ padding-top:0; }
+.dt-dark{ background:var(--band); color:var(--paper); }
+
+/* 왼쪽 두 칸 / 오른쪽 네 칸 */
+.dt-label{ grid-column:1/3; margin:0; padding-top:.875rem; font-size:.8125rem; letter-spacing:.16em; text-transform:uppercase; }
+.dt-main{ grid-column:3/7; }
+
+.dt-h2{ margin:0 0 2rem; font-family:var(--serif-ko); font-weight:700; font-size:2.5rem; line-height:1.3; }
+.dt-h2--loose{ margin-bottom:2.5rem; }
+.dt-h2--tight{ margin-bottom:0; }
+
+/* ---------- 제목·메타·대표 사진 ---------- */
+.dt-intro{ padding-top:3.5rem; }
+.dt-back{ display:inline-block; font-size:.9375rem; text-decoration:none; }
+.dt-head{ margin-top:4.5rem; }
+.dt-side{ grid-column:1/3; }
+.dt-num{ margin:0; font-family:var(--serif-en); font-style:italic; font-size:2rem; }
+.dt-kind{ margin:.5rem 0 0; font-size:.8125rem; letter-spacing:.12em; }
+/* 좁은 데스크톱(861–991px, 덱 배율 없음)에서도 "Arda ATS" 가 네 칸 안에 들어가게 */
+.dt-title{ margin:0; font-family:var(--serif-en); font-weight:700; font-size:min(8rem, 9vw); line-height:1; letter-spacing:-.01em; }
+.dt-tagline{ margin:1.5rem 0 0; font-family:var(--serif-ko); font-weight:700; font-size:1.875rem; line-height:1.5; }
+.dt-award{ margin:1.75rem 0 0; display:flex; align-items:center; gap:.875rem; flex-wrap:wrap; font-size:1.0625rem; line-height:1.6; }
+.dt-award-tag{ background:var(--band); color:var(--paper); font-size:.75rem; letter-spacing:.14em; padding:.375rem .75rem; }
+.dt-award strong{ font-weight:700; }
+
+.dt-meta{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:1.5rem; margin:4rem 0 0; padding-top:1.75rem; border-top:1px solid var(--rule); }
+.dt-meta > div{ padding-right:1.25rem; }
+.dt-meta dt{ margin:0 0 .625rem; font-size:.8125rem; letter-spacing:.12em; }
+.dt-meta dd{ margin:0; font-size:1rem; line-height:1.7; }
+.dt-meta-link{ text-underline-offset:.25rem; }
+
+.dt-cover{ position:relative; margin-top:6rem; aspect-ratio:16/8; }
+.dt-cover img,
+.dt-shot img{ object-fit:cover; box-sizing:border-box; border:1px solid var(--frame); }
+
+/* ---------- Overview ---------- */
+.dt-paras{ display:flex; flex-direction:column; gap:1.5rem; max-width:41.25rem; }
+.dt-paras p{ margin:0; font-size:1.1875rem; line-height:1.8; }
+.dt-audiences{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:1.75rem; margin:4rem 0 0; padding-top:1.75rem; border-top:1px solid var(--rule); }
+.dt-audiences > div{ padding-right:1.5rem; }
+.dt-audiences dt{ margin:0 0 .5rem; font-size:1.125rem; font-weight:700; }
+.dt-audiences dd{ margin:0; font-size:1rem; line-height:1.7; }
+
+/* ---------- In numbers + 인용 ---------- */
+.dt-numbers-grid{ row-gap:4.5rem; }
+.dt-numbers{ grid-column:3/7; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:1.5rem; row-gap:2rem; }
+.dt-number{ margin:0; font-family:var(--serif-en); font-weight:700; font-size:3.5rem; line-height:1; }
+.dt-unit{ margin-left:.375rem; font-family:var(--sans-ko); font-size:1.125rem; font-weight:500; }
+.dt-number-desc{ margin:.875rem 0 0; font-size:.9375rem; line-height:1.6; }
+.dt-quote{ grid-column:3/7; margin:0; padding-top:3.5rem; border-top:1px solid var(--rule-dark); }
+.dt-quote-text{ margin:0; font-family:var(--serif-ko); font-weight:700; font-size:2.125rem; line-height:1.6; }
+.dt-quote-source{ margin:1.25rem 0 0; font-size:.9375rem; }
+
+/* ---------- Features / My role + 화면 3장 ---------- */
+.dt-body-grid{ row-gap:5rem; }
+.dt-features{ list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule); }
+.dt-features li{ display:grid; grid-template-columns:4rem minmax(0,1fr); padding:1.625rem 0; border-top:1px solid var(--rule); }
+.dt-feature-num{ font-family:var(--serif-en); font-style:italic; font-size:1.375rem; }
+.dt-feature-title{ margin:0; font-size:1.25rem; font-weight:700; }
+.dt-feature-desc{ margin:.5rem 0 0; font-size:1rem; line-height:1.7; }
+
+.dt-tracks{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.5rem; }
+.dt-tracks > div{ padding-right:2.5rem; }
+.dt-track-tag{ margin:0 0 .375rem; font-size:.8125rem; letter-spacing:.12em; }
+.dt-track-title{ margin:0 0 1.25rem; font-size:1.375rem; font-weight:700; line-height:1.4; }
+.dt-track-list{ margin:0; padding:0; list-style:none; border-top:1px solid var(--rule); }
+.dt-track-list li{ padding:.875rem 0; border-bottom:1px solid var(--rule); font-size:1rem; line-height:1.7; }
+
+.dt-gallery{ grid-column:1/7; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+.dt-shot{ position:relative; aspect-ratio:4/5; }
+.dt-shot img{ object-position:top; }
+
+/* ---------- Stack / Dev log 줄 ---------- */
+.dt-row{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.dt-rows{ margin:0; border-bottom:1px solid var(--rule); }
+.dt-rows .dt-row{ padding:1.125rem 0; border-top:1px solid var(--rule); }
+.dt-rows dt{ font-size:.9375rem; }
+.dt-rows dd{ grid-column:2/5; margin:0; font-size:1.0625rem; }
+
+.dt-devlog-intro{ margin:1rem 0 2.5rem; font-size:1.125rem; line-height:1.7; }
+.dt-posts{ border-bottom:1px solid var(--rule-dark); }
+.dt-post{ padding:1.875rem 0; border-top:1px solid var(--rule-dark); text-decoration:none; }
+.dt-post-date{ font-size:.875rem; padding-top:.25rem; }
+.dt-post-body{ grid-column:2/5; display:block; }
+.dt-post-title{ display:block; font-size:1.25rem; font-weight:700; line-height:1.5; }
+.dt-post-desc{ display:block; margin-top:.5rem; font-size:1rem; line-height:1.7; }
+.dt-post:hover .dt-post-title,
+.dt-post:focus-visible .dt-post-title{ text-decoration:underline; text-underline-offset:.3125rem; }
+.dt-devlog-links{ display:flex; flex-wrap:wrap; gap:2rem; margin-top:2.25rem; font-size:1.0625rem; }
+.dt-devlog-links .ul{ text-underline-offset:.3125rem; }
+
+/* ---------- 다음/이전 프로젝트 + 꼬리말 ---------- */
+.dt-end{ padding-bottom:3rem; }
+.dt-sibling{ display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:.5rem 1.5rem; text-decoration:none; }
+.dt-sibling-num{ font-family:var(--serif-en); font-style:italic; font-size:1.75rem; }
+.dt-sibling-title{ font-family:var(--serif-en); font-weight:700; font-size:5rem; line-height:1.05; }
+.dt-sibling:hover .dt-sibling-title,
+.dt-sibling:focus-visible .dt-sibling-title{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.5rem; }
+.dt-sibling-tagline{ margin:1.25rem 0 0; font-family:var(--serif-ko); font-weight:700; font-size:1.375rem; line-height:1.5; }
+.dt-footer{ margin-top:7.5rem; padding-top:1.75rem; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem 2rem; font-size:.875rem; }
+.dt-footer a{ text-decoration:none; }
+
+/* ---------- 휴대폰 — 시안의 860px 규칙 ---------- */
+@media (max-width:860px){
+  .dt-sec{ padding-block:4.5rem; }
+  .detail .g6{ grid-template-columns:minmax(0,1fr); row-gap:2rem; }
+  .detail .g6 > *{ grid-column:1/-1; padding-inline:0; }
+  .dt-meta, .dt-audiences, .dt-numbers, .dt-gallery{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /* 두 갈래 역할은 두 칸이면 한 칸이 너무 좁아 한 줄로 쌓는다 */
+  .dt-tracks{ grid-template-columns:minmax(0,1fr); }
+  .dt-tracks > div{ padding-right:0; }
+  .dt-row{ grid-template-columns:minmax(0,1fr); row-gap:.5rem; }
+  .dt-row > *{ grid-column:1/-1; }
+  .dt-title{ font-size:4.5rem; }
+  .dt-sibling-title{ font-size:2.5rem; }
+}

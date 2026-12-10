@@ -1,47 +1,29 @@
-import { links, nav, site } from "@/lib/content";
-import { cssVars } from "@/lib/css-vars";
-import { BrandMark, GitHubIcon } from "./icons";
+import { nav, type NavKey } from "@/lib/content";
+import { MenuButton } from "./MenuButton";
 
-const seq = cssVars({ "--sd": ".20s" });
-
-export function SiteHeader() {
+/**
+ * 머리 띠 — 햄버거 + 번호 내비.
+ * current 는 처음 그릴 때 굵게 표시할 항목. 메인 덱에서는 site-behaviors 가 보는 장에 맞춰
+ * aria-current 와 data-tone(검은 장이면 dark)을 바꾼다.
+ */
+export function SiteHeader({ current }: { current: NavKey }) {
   return (
-    <header className="site-header" id="top">
-      <div className="wrap header-in">
-        <div className="brand seq" style={seq}>
-          <BrandMark />
-          <span className="brand-name">{site.name}</span>
-          <span className="brand-tag">{site.brandTag}</span>
-        </div>
-
-        <button
-          className="nav-toggle seq"
-          type="button"
-          id="navToggle"
-          aria-expanded={false}
-          aria-controls="navPanel"
-          aria-label="메뉴 열기"
-          style={seq}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <nav className="nav seq" id="navPanel" aria-label="주요 메뉴" style={seq}>
+    <header className="site-header" data-tone="light">
+      <div className="wrap site-header-inner">
+        <MenuButton />
+        <nav className="site-nav" aria-label="주요 메뉴">
           {nav.map((item) => (
-            <a key={item.key} className="nav-link" href={item.href} data-nav={item.key}>
-              {item.label}
+            <a
+              key={item.key}
+              href={item.href}
+              className="site-nav-link"
+              data-nav={item.key}
+              aria-current={item.key === current ? "true" : undefined}
+            >
+              <span className="site-nav-num">{item.num}</span>
+              <span className="site-nav-label">{item.label}</span>
             </a>
           ))}
-          <a className="icon-link" href={links.github.href} aria-label="GitHub 프로필">
-            <GitHubIcon size={18} />
-          </a>
-          <span className="mag" data-magnetic="" style={{ marginLeft: "0.5rem" }}>
-            <a className="btn btn--sm btn--solid" href="#contact">
-              프로젝트 문의
-            </a>
-          </span>
         </nav>
       </div>
     </header>
