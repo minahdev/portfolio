@@ -1,0 +1,88 @@
+/* 토큰 · 리셋 · 머리 띠 · 격자선 — 메인과 상세가 같이 쓴다 */
+
+:root{
+  /* 글씨 색은 이 둘만 */
+  --ink:#000;
+  --paper:#fff;
+
+  /* 선 · 면 (글씨에는 쓰지 않는다) */
+  --band:#0b0b0b;        /* 검은 띠 */
+  --line:#ececec;        /* 격자선 · 머리 띠 아래 선 */
+  --rule:#e5e7eb;        /* 밝은 바탕의 구분선 */
+  --rule-dark:#262626;   /* 검은 바탕의 구분선 · About 사진 뒤 면 */
+  --frame:#e5e5e5;       /* 화면 캡처 테두리 */
+  --chip:#f1f2f4;        /* 햄버거 버튼 바탕 */
+  --bar:#111827;         /* 햄버거 막대 · 세로 선 */
+
+  --sans:var(--font-dm-sans), var(--font-noto-sans-kr), "Apple SD Gothic Neo", sans-serif;
+  --sans-ko:var(--font-noto-sans-kr), "Apple SD Gothic Neo", sans-serif;
+  --serif-en:var(--font-playfair), Georgia, serif;
+  --serif-ko:var(--font-noto-serif-kr), "AppleMyungjo", serif;
+  --sig:var(--font-signature), cursive;
+
+  --wrap-max:90rem;
+  --wrap-pad:4.5rem;
+  /* 머리 띠 높이: 위아래 36px + 버튼 52px + 아래 선 */
+  --header-h:calc(7.75rem + 1px);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{ color:inherit; }
+img{ display:block; max-width:100%; height:auto; }
+:focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
+
+.wrap{ max-width:var(--wrap-max); margin-inline:auto; padding-inline:var(--wrap-pad); }
+.g6{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+
+/* 장 — 밝은 장은 바탕이 투명해서 뒤의 격자선이 보이고, 검은 장은 덮는다 */
+.chapter{ position:relative; z-index:1; }
+.chapter[data-tone="dark"]{ background:var(--band); color:var(--paper); }
+
+/* 밑줄 링크 */
+.ul{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.375rem; }
+
+/* ------------------------------------------------------------
+   머리 띠
+   ------------------------------------------------------------ */
+.site-header{ position:relative; z-index:3; background:var(--paper); color:var(--ink); border-bottom:1px solid var(--line); }
+.site-header-inner{ padding-block:2.25rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+
+.menu-button{
+  width:3.25rem; height:3.25rem; border:0; padding:0; background:var(--chip);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4375rem;
+  cursor:pointer;
+}
+.menu-button > span{ display:block; width:1.375rem; height:2px; background:var(--bar); }
+
+.site-nav{ display:flex; gap:5.5rem; }
+.site-nav-link{ display:flex; flex-direction:column; align-items:flex-end; gap:.375rem; text-decoration:none; }
+.site-nav-num{ font-size:.75rem; letter-spacing:.08em; }
+.site-nav-label{ font-size:1.125rem; font-weight:400; }
+.site-nav-link[aria-current="true"] .site-nav-label{ font-weight:700; }
+
+/* ------------------------------------------------------------
+   세로 격자선 (6칸) — 화면에 고정, 장 뒤에 깔린다
+   ------------------------------------------------------------ */
+.gridlines{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.gridlines-inner{ height:100%; }
+.gridlines-cols{ height:100%; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-right:1px solid var(--line); }
+.gridlines-cols > span{ border-left:1px solid var(--line); }
+
+/* 공통 머리글: 번호 + 이름 */
+.eyebrow-num{ margin:0 0 .625rem; font-size:.8125rem; letter-spacing:.16em; }
+.section-label{ margin:0; font-size:1.5rem; font-weight:700; }
+
+@media (max-width:860px){
+  :root{ --wrap-pad:1.25rem; }
+  .site-nav, .gridlines{ display:none; }
+}

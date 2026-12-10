@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { site, nav, chapters, hero, about, works, getWork } from "../lib/content.ts";
+
+const walk = (dir, ext) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? walk(join(dir, e.name), ext) : e.name.endsWith(ext) ? [join(dir, e.name)] : []);
+const allCss = () => walk("app", ".css").map((f) => readFileSync(f, "utf8")).join("\n");
 
 const text = (rich) => rich.map((p) => (typeof p === "string" ? p : p.strong)).join("");
 
@@ -41,4 +46,17 @@ test("확정 문구", () => {
   const award = works[1].facts.find((f) => f.term === "수상");
   assert.equal(text(award.desc), "원티드 AI Championship 2026 인기상 · 1,389팀 중 TOP 20");
   assert.deepEqual(award.desc.filter((p) => typeof p !== "string"), [{ strong: "인기상" }]);
+});
+
+test("글씨 색은 검정 또는 흰색만", () => {
+  const ok = new Set(["#000", "#000000", "#fff", "#ffffff", "var(--ink)", "var(--paper)", "inherit", "currentcolor", "transparent"]);
+  for (const f of [...walk("app", ".css"), ...walk("components", ".tsx")]) {
+    for (const m of readFileSync(f, "utf8").matchAll(/(?<![\w-])color\s*:\s*["']?([^;"'}\n!]+)/gi)) {
+      assert.ok(ok.has(m[1].trim().toLowerCase()), `${f} → color: ${m[1]}`);
+    }
+  }
+});
+
+test("한글은 단어 단위로 줄바꿈", () => {
+  assert.match(allCss(), /word-break\s*:\s*keep-all/);
 });
