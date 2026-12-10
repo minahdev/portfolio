@@ -98,3 +98,17 @@ test("덱이 꺼진 화면에서 맨 위 스냅은 머리 띠(햄버거가 가�
   assert.ok(css.includes(".js:not(.js-deck).site-header{scroll-snap-align:start;}"), "머리 띠가 맨 위 스냅 점");
   assert.ok(css.includes(".js:not(.js-deck)#home{scroll-snap-align:none;}"), "첫 장은 스냅 점에서 뺌");
 });
+
+test("상세 내용 모양", () => {
+  const [pace, arda] = works;
+  assert.equal(pace.detail.body.kind, "features");
+  assert.equal(pace.detail.body.items.length, 5);
+  assert.equal(pace.detail.overview.audiences.length, 3);
+  assert.equal(arda.detail.body.kind, "role");
+  assert.deepEqual(arda.detail.body.tracks.map((t) => t.tag), ["WEB · REACT", "APP · FLUTTER"]);
+  assert.ok(arda.detail.award && !pace.detail.award);
+  assert.deepEqual(works.map((w) => w.detail.numbers.length), [3, 3]);
+  assert.deepEqual(works.map((w) => w.detail.devlog.posts.length), [4, 2]);
+  assert.deepEqual(works.map((w) => w.detail.sibling.label), ["Next project", "Previous project"]);
+  for (const w of works) for (const p of w.detail.devlog.posts) assert.match(p.href, /^https:\/\/dev\.minahdev\.cloud\//);
+});
