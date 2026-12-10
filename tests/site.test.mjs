@@ -175,3 +175,18 @@ test("이메일은 화면 너비에 맞춰 한 줄로, 넘치면 @ 앞에서만 
   const tsx = readFileSync("components/home/Contact.tsx", "utf8");
   assert.match(tsx, /<wbr\s*\/>/);
 });
+
+test("탭 아이콘은 서명 M — 검정·흰색만, 아이폰·옛 브라우저용 그림도 있다", () => {
+  const svg = readFileSync("app/icon.svg", "utf8");
+  const colors = new Set([...svg.matchAll(/#[0-9a-f]{3,8}\b/gi)].map((m) => m[0].toLowerCase()));
+  assert.deepEqual([...colors].sort(), ["#0b0b0b", "#fff"], `아이콘 색: ${[...colors]}`);
+  assert.doesNotMatch(svg, /<text|gradient/i, "글자는 도형으로(웹 글꼴 없이도 같은 모양), 그라데이션 없음");
+  // 아이폰 홈 화면: 180×180 PNG
+  const apple = readFileSync("app/apple-icon.png");
+  assert.equal(apple.toString("latin1", 1, 4), "PNG");
+  assert.deepEqual([apple.readUInt32BE(16), apple.readUInt32BE(20)], [180, 180]);
+  // SVG 아이콘을 못 쓰는 브라우저용 favicon.ico: 16·32 PNG 두 장
+  const ico = readFileSync("app/favicon.ico");
+  assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 2]);
+  assert.deepEqual([ico[6], ico[22]], [16, 32]);
+});
