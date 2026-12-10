@@ -1,0 +1,44 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { site, nav, chapters, hero, about, works, getWork } from "../lib/content.ts";
+
+const text = (rich) => rich.map((p) => (typeof p === "string" ? p : p.strong)).join("");
+
+test("장 6개와 내비 연결", () => {
+  assert.deepEqual(chapters.map((c) => c.id), ["home", "about", "timeline", "works", "arda", "contact"]);
+  assert.deepEqual(chapters.map((c) => c.nav), ["home", "about", "about", "works", "works", "contact"]);
+  assert.deepEqual(chapters.map((c) => c.tone), ["light", "dark", "light", "light", "light", "dark"]);
+  assert.deepEqual(nav.map((n) => [n.num, n.label, n.href]), [
+    ["01", "Home", "/#home"], ["02", "About me", "/#about"], ["03", "Works", "/#works"], ["04", "Contact", "/#contact"],
+  ]);
+});
+
+test("프로젝트 두 개와 돌아가기 주소", () => {
+  assert.deepEqual(works.map((w) => w.slug), ["pace", "arda"]);
+  assert.deepEqual(works.map((w) => w.chapterId), ["works", "arda"]);
+  assert.deepEqual(works.map((w) => w.detail.backHref), ["/#works", "/#arda"]);
+  assert.deepEqual(works.map((w) => w.detail.sibling.slug), ["arda", "pace"]);
+  assert.equal(getWork("pace")?.title, "Pace");
+  assert.equal(getWork("arda")?.title, "Arda ATS");
+  assert.equal(getWork("nope"), undefined);
+});
+
+test("사진 10장이 public 에 있다", () => {
+  const imgs = [hero.photo, about.photo, ...works.flatMap((w) => [w.cover, ...w.detail.gallery])];
+  assert.equal(imgs.length, 10);
+  for (const i of imgs) {
+    assert.ok(existsSync(new URL(`../public${i.src}`, import.meta.url)), i.src);
+    assert.ok(i.alt && i.width > 0 && i.height > 0, i.src);
+  }
+});
+
+test("확정 문구", () => {
+  assert.equal(site.lastUpdated, "2026.12");
+  assert.equal(hero.signature.text, "Minah Kim");
+  assert.ok(hero.signature.left > 0 && hero.signature.left < 100);
+  assert.ok(hero.signature.top > 0 && hero.signature.top < 100);
+  const award = works[1].facts.find((f) => f.term === "수상");
+  assert.equal(text(award.desc), "원티드 AI Championship 2026 인기상 · 1,389팀 중 TOP 20");
+  assert.deepEqual(award.desc.filter((p) => typeof p !== "string"), [{ strong: "인기상" }]);
+});

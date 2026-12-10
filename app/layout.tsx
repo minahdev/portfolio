@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Noto_Sans_KR, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/content";
-import { DECK_QUERY } from "@/lib/site-behaviors";
+import { DECK_QUERY } from "@/lib/deck-query";
 import "./globals.css";
 
 // 라틴 서체 둘은 next/font 로 셀프호스팅한다. globals.css 가 --font-grotesk / --font-mono 로 참조한다.
