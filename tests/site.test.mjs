@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { site, nav, chapters, hero, about, works, getWork } from "../lib/content.ts";
 import { chapterAt } from "../lib/chapter-at.ts";
 import { DECK_QUERY } from "../lib/deck-query.ts";
+import { deckKeyAction } from "../lib/deck-keys.ts";
 
 const walk = (dir, ext) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(dir, e.name), ext) : e.name.endsWith(ext) ? [join(dir, e.name)] : []);
@@ -77,4 +78,23 @@ test("덱 조건과 배율이 CSS 와 같다", () => {
   const css = allCss().replace(/\s+/g, "");
   assert.ok(css.includes("@media" + DECK_QUERY.replace(/\s+/g, "")), "DECK_QUERY 미디어쿼리");
   assert.ok(css.includes("font-size:min(calc(100vw*16/1512),calc(100vh*16/860))"), "기준 화면 배율");
+});
+
+test("덱 밖에 포커스가 있을 때 넘겨 줄 키", () => {
+  assert.equal(deckKeyAction("PageDown"), "next");
+  assert.equal(deckKeyAction("ArrowDown"), "next");
+  assert.equal(deckKeyAction("PageUp"), "prev");
+  assert.equal(deckKeyAction("ArrowUp"), "prev");
+  assert.equal(deckKeyAction("Home"), "first");
+  assert.equal(deckKeyAction("End"), "last");
+  // Space·Enter 는 버튼·링크를 누르는 키라 넘기지 않는다
+  assert.equal(deckKeyAction(" "), null);
+  assert.equal(deckKeyAction("Enter"), null);
+  assert.equal(deckKeyAction("Tab"), null);
+});
+
+test("덱이 꺼진 화면에서 맨 위 스냅은 머리 띠(햄버거가 가려지지 않게)", () => {
+  const css = allCss().replace(/\s+/g, "");
+  assert.ok(css.includes(".js:not(.js-deck).site-header{scroll-snap-align:start;}"), "머리 띠가 맨 위 스냅 점");
+  assert.ok(css.includes(".js:not(.js-deck)#home{scroll-snap-align:none;}"), "첫 장은 스냅 점에서 뺌");
 });

@@ -11,6 +11,7 @@
  */
 import { chapterAt } from "./chapter-at";
 import { DECK_QUERY } from "./deck-query";
+import { deckKeyAction } from "./deck-keys";
 
 type Cleanup = () => void;
 
@@ -205,6 +206,26 @@ export function mountSiteBehaviors(): Cleanup {
   }, { passive: true });
   cleanups.push(() => {
     if (rt) window.clearTimeout(rt);
+  });
+
+  // 장 링크(#about 등)로 옮겨 가면 브라우저가 포커스를 body 로 돌린다 — 덱에 다시 줘서 ↓·PageDown 이 이어서 먹게
+  listen(window, "hashchange", () => {
+    if (deckOn) focusDeck();
+  });
+
+  // 포커스가 덱 밖(고정된 머리 띠의 버튼·링크)에 있으면 PageDown 등이 아무것도 스크롤하지 못한다 — 덱으로 넘겨 준다
+  listen(doc, "keydown", (ev) => {
+    const e = ev as KeyboardEvent;
+    if (!deckOn || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const target = e.target as HTMLElement | null;
+    if (target && (deck!.contains(target) || target.closest("dialog, input, textarea, select, [contenteditable]"))) return;
+    const action = deckKeyAction(e.key);
+    if (!action) return;
+    e.preventDefault();
+    const page = deck!.clientHeight;
+    if (action === "next") deck!.scrollBy({ top: page });
+    else if (action === "prev") deck!.scrollBy({ top: -page });
+    else deck!.scrollTo({ top: action === "first" ? 0 : deck!.scrollHeight });
   });
 
   listen(window, "load", remeasure);
